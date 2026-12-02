@@ -27,8 +27,10 @@ author_profile: true
 * Strava CLI
   * Crafted a Python CLI for Strava activity data, utilizing Click for user-friendly interaction.
 
-* Marathon Finish Predictor
-  * Implemented a Flask-based service predicting marathon times using machine learning.
+* Marathon Finish Predictor ([Code](https://github.com/caratliff/ml-marathon-finish-predictor))
+  * Predicts marathon finish times from 4 weeks of training (10.6 min average error vs. 18.7 for a naive baseline) and from the halfway split (4.5 min vs. 6.7 for Riegel's formula), using repeated cross-validation.
+  * Found and removed target leakage in the original model, which had made its error look like 5 minutes.
+  * Served as a Flask web app and JSON API in Docker, with tests and CI that builds and smoke-tests the container.
 
 * Stroke Predictor Microservice
   * Created a Flask and sklearn application predicting stroke likelihood, containerized with Docker for easy deployment.

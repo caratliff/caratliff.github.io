@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cameron's Strava</title>
+<meta name="description" content="Every run, ride and swim Cameron Ratliff has logged on Strava since 2021.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--text:#eef0f4;--muted:#9aa3b2;--faint:#5d6574;
+  --accent:#fc4c02;--accent2:#ff8a4c;--up:#3ecf8e;--down:#ff6b6b;
+  --run:#fc4c02;--ride:#2d9cdb;--swim:#22c3b5;--walk:#a3a948;--strength:#b38cff;--yoga:#f2a7c3;--other:#6b7280;
+  --t1:#d1495b;--t2:#edae49;--t3:#9b7be0;--t4:#00a3b4;--t5:#8d96a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(15,17,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.now{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(252,76,2,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(252,76,2,0)}100%{box-shadow:0 0 0 0 rgba(252,76,2,0)}}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);font-size:13px;font-weight:500;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--text);background:var(--panel2);text-decoration:none}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 80px}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0;max-width:680px}
+section{padding-top:40px}
+section>h2{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+section>.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.tile span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.card h3{margin:0 0 2px;font-size:15px}
+.card .note{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rank{width:22px;color:var(--faint);font-weight:700;font-size:13px;text-align:right;flex:none}
+.rname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rname small{display:block;color:var(--muted);font-size:12px}
+.rval{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.meter{height:6px;border-radius:3px;background:var(--panel2);margin-top:4px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:500 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:500 13px Inter,sans-serif}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;color:var(--muted);font-size:13px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--muted);font:11px Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:500;text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.up{color:var(--up)}.down{color:var(--down)}
+.tip{position:fixed;pointer-events:none;background:#000;color:#fff;font-size:12px;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:20;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.month{background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:0}
+.month b{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.month div{font-weight:700;font-size:18px}
+.month small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.method{color:var(--muted);font-size:13.5px}
+.method h3{color:var(--text);font-size:14px;margin:16px 0 4px}
+footer{border-top:1px solid var(--line);color:var(--faint);font-size:12px;text-align:center;padding:24px 16px}
+.loading{color:var(--muted);padding:60px 0;text-align:center}
+@media (max-width:820px){.g2,.g3{grid-template-columns:1fr}nav{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Cameron's <span>Strava</span></div>
+    <div class="now" id="now"><i class="dot"></i><span>Loading…</span></div>
+    <nav id="nav">
+      <a href="#overview">Overview</a><a href="#years">Years</a><a href="#trending">Trending</a>
+      <a href="#types">Workout types</a><a href="#spotlight">Sport spotlight</a><a href="#races">Races</a><a href="#rediscover">Rediscover</a>
+    </nav>
+  </div>
+</header>
+<main id="app"><div class="loading">Loading the training history…</div></main>
+<footer>Data from the Strava API · Built by <a href="https://caratliff.github.io">Cameron Ratliff</a> · Workout types from <a href="https://github.com/caratliff/ml-run-workout-classification">ml-run-workout-classification</a></footer>
+<div class="tip" id="tip"></div>
+<script>
+(async function(){
+const D = await (await fetch('data.json')).json();
+const F = D.fields, IX = Object.fromEntries(F.map((f,i)=>[f,i]));
+const A = D.activities.map(a=>({start:new Date(a[IX.start]),day:a[IX.start].slice(0,10),group:a[IX.group],sport:a[IX.sport],mi:a[IX.mi],sec:a[IX.moving_s],ft:a[IX.elev_ft],place:a[IX.place],type:a[IX.workout_type],prs:a[IX.prs],kudos:a[IX.kudos],id:a[IX.id]}));
+A.sort((a,b)=>a.start-b.start);
+const COL={Run:'var(--run)',Ride:'var(--ride)',Swim:'var(--swim)',Walk:'var(--walk)',Strength:'var(--strength)',Yoga:'var(--yoga)',Other:'var(--other)'};
+const TYPES=['Long & Hard','Short & Sharp','Surges','Easy Aerobic','Recovery'];
+const TCOL={'Long & Hard':'var(--t1)','Short & Sharp':'var(--t2)','Surges':'var(--t3)','Easy Aerobic':'var(--t4)','Recovery':'var(--t5)'};
+const TDESC={'Long & Hard':'Longer than usual and well above normal effort: long runs, tempos, halves and marathons.','Short & Sharp':'About 2 miles and faster than normal: miles, 5Ks, warm-ups and pickups.','Surges':'Normal pace with big swings to peak speed: intervals, strides, fartleks and crowded race starts.','Easy Aerobic':'The bulk of training: around 6 miles at normal pace and effort.','Recovery':'About 15% slower than normal at low effort: recovery jogs and social runs.'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const hrs=s=>s/3600;
+const pace=(sec,mi)=>{if(!mi)return '–';const p=sec/mi/60,m=Math.floor(p),s=Math.round((p-m)*60);return `${m}:${String(s%60).padStart(2,'0')}${s===60?'+':''}/mi`};
+const hms=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.round(s%60);return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+const ymd=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const ym=d=>d.getFullYear()*12+d.getMonth();
+const sum=(xs,f)=>xs.reduce((t,x)=>t+f(x),0);
+const by=(xs,k)=>xs.reduce((m,x)=>{const v=k(x);(m[v]=m[v]||[]).push(x);return m},{});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=a=>`https://www.strava.com/activities/${a.id}`;
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t){tip.textContent=t.dataset.tip;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-34)+'px'}else tip.style.opacity=0});
+
+const first=A[0].start,last=A[A.length-1].start;
+const runs=A.filter(a=>a.group==='Run');
+const lastA=A[A.length-1];
+document.getElementById('now').innerHTML=`<i class="dot"></i><span>Last activity: ${lastA.sport==='WeightTraining'?'Strength':lastA.sport} · ${lastA.mi?fmt(lastA.mi,1)+' mi · ':''}${ymd(lastA.start)}</span>`;
+
+/* ---------- small SVG chart helpers ---------- */
+function bars(series,{w=1000,h=240,color='var(--accent)',fmtY=v=>fmt(v),avg=true,tipf}={}){
+  const n=series.length,max=Math.max(...series.map(s=>s.v),1),pl=40,pb=24,pt=8,bw=(w-pl)/n;
+  let g=`<svg viewBox="0 0 ${w} ${h}" role="img">`;
+  for(let i=0;i<=4;i++){const y=pt+(h-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${fmtY(max*i/4)}</text>`}
+  series.forEach((s,i)=>{const bh=(h-pt-pb)*s.v/max,x=pl+i*bw;g+=`<rect x="${x+bw*.12}" y="${h-pb-bh}" width="${bw*.76}" height="${Math.max(bh,0)}" rx="2" fill="${s.c||color}" opacity="${s.alt?.55:1}" data-tip="${esc(tipf?tipf(s):s.label+': '+fmtY(s.v))}"/>`;if(s.tick)g+=`<text x="${x+bw/2}" y="${h-6}" text-anchor="middle">${s.tick}</text>`});
+  if(avg&&n>3){let p='';series.forEach((s,i)=>{const a=series.slice(Math.max(0,i-2),i+1);const v=sum(a,x=>x.v)/a.length;p+=(i?'L':'M')+(pl+i*bw+bw/2)+','+(h-pb-(h-pt-pb)*v/max)});g+=`<path d="${p}" fill="none" stroke="var(--text)" stroke-width="1.6" opacity=".8"/>`}
+  return g+'</svg>';
+}
+function stack(cols,keys,colors,{w=1000,h=240,pct=true,tipf}={}){
+  const n=cols.length,pl=40,pb=24,pt=8,bw=(w-pl)/n,max=pct?1:Math.max(...cols.map(c=>sum(keys,k=>c.v[k]||0)),1);
+  let g=`<svg viewBox="0 0 ${w} ${h}" role="img">`;
+  for(let i=0;i<=4;i++){const y=pt+(h-pt-pb)*(1-i/4);g+=`<line x1="${pl}" x2="${w}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${pct?Math.round(100*i/4)+'%':fmt(max*i/4)}</text>`}
+  cols.forEach((c,i)=>{const tot=sum(keys,k=>c.v[k]||0)||1;let y=h-pb;keys.forEach(k=>{const v=(c.v[k]||0)/(pct?tot:1);const bh=(h-pt-pb)*v/max;if(bh>0){y-=bh;g+=`<rect x="${pl+i*bw+bw*.08}" y="${y}" width="${bw*.84}" height="${bh}" fill="${colors[k]}" data-tip="${esc(c.label+' · '+k+': '+(pct?Math.round(v*100)+'%':fmt(c.v[k],1)))}"/>`}});if(c.tick)g+=`<text x="${pl+i*bw+bw/2}" y="${h-6}" text-anchor="middle">${c.tick}</text>`});
+  return g+'</svg>';
+}
+function lines(xs,series,{w=1000,h=240,fmtY=v=>fmt(v),invert=false,min0=true}={}){
+  const pl=44,pb=24,pt=10,all=series.flatMap(s=>s.v.filter(v=>v!=null));let lo=min0?0:Math.min(...all),hi=Math.max(...all);if(hi===lo)hi=lo+1;const pad=(hi-lo)*.08;if(!min0){lo-=pad}hi+=pad;
+  const X=i=>pl+(w-pl-10)*(xs.length<2?.5:i/(xs.length-1)),Y=v=>{const t=(v-lo)/(hi-lo);return pt+(h-pt-pb)*(invert?t:1-t)};
+  let g=`<svg viewBox="0 0 ${w} ${h}" role="img">`;
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line x1="${pl}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${fmtY(v)}</text>`}
+  xs.forEach((x,i)=>{if(x.tick)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${x.tick}</text>`});
+  series.forEach(s=>{let p='',m=false;s.v.forEach((v,i)=>{if(v==null){m=false;return}p+=(m?'L':'M')+X(i)+','+Y(v);m=true});g+=`<path d="${p}" fill="none" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round"/>`;s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${s.r||3.5}" fill="${s.c}" data-tip="${esc(s.name+' · '+xs[i].label+': '+fmtY(v))}"/>`})});
+  return g+'</svg>';
+}
+const legend=(keys,colors)=>`<div class="legend">${keys.map(k=>`<span><i style="background:${colors[k]}"></i>${k}</span>`).join('')}</div>`;
+const list=(items,{val,sub,max,color='var(--accent)',href})=>items.map((x,i)=>`<div class="row"><div class="rank">${i+1}</div><div class="rname">${href?`<a href="${href(x)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}${sub?`<small>${sub(x)}</small>`:''}${max?`<div class="meter"><i style="width:${100*x.v/max}%;background:${x.c||color}"></i></div>`:''}</div><div class="rval">${val(x)}</div></div>`).join('');
+
+/* ---------- month axis ---------- */
+const m0=ym(first),m1=ym(last),months=[];for(let m=m0;m<=m1;m++)months.push(m);
+const mLabel=m=>MON[m%12]+' '+Math.floor(m/12);
+const mTick=m=>m%12===0?String(Math.floor(m/12)):'';
+const years=[...new Set(A.map(a=>a.start.getFullYear()))];
+
+/* ---------- OVERVIEW ---------- */
+const place=p=>p.replace(', North Carolina',', NC');
+const groups=Object.entries(by(A,a=>a.group)).map(([k,v])=>({name:k,v:hrs(sum(v,x=>x.sec)),n:v.length,mi:sum(v,x=>x.mi),c:COL[k]})).sort((a,b)=>b.v-a.v);
+const places=Object.entries(by(A.filter(a=>a.place),a=>a.place)).map(([k,v])=>({name:place(k),v:v.length})).sort((a,b)=>b.v-a.v).slice(0,8);
+const raceDay=Object.fromEntries(D.races.map(r=>[r.date,r.name]));
+const longest=[...runs].sort((a,b)=>b.mi-a.mi).slice(0,8).map(a=>({...a,name:raceDay[a.day]||(a.mi>=30?'Ultra-distance run':a.mi>=26.1?'Marathon-distance run':'Long run')}));
+let html=`
+<div class="hero"><h1>${fmt(A.length)} activities. ${fmt(sum(runs,a=>a.mi))} miles on foot.</h1>
+<p>Every run, ride, swim and lift I've logged on Strava from ${MON[first.getMonth()]} ${first.getFullYear()} to ${MON[last.getMonth()]} ${last.getFullYear()}, pulled from the Strava API. Runs are sorted into five workout types by a clustering model I built.</p></div>
+<section id="overview"><h2>Overview</h2><p class="sub">The whole history at a glance.</p>
+<div class="tiles">
+<div class="tile"><b>${fmt(A.length)}</b><span>Activities</span></div>
+<div class="tile"><b>${fmt(sum(A,a=>a.sec)/3600)}</b><span>Hours moving</span></div>
+<div class="tile"><b>${fmt(sum(runs,a=>a.mi))}</b><span>Miles run</span></div>
+<div class="tile"><b>${fmt(sum(A.filter(a=>a.group==='Ride'),a=>a.mi))}</b><span>Miles ridden</span></div>
+<div class="tile"><b>${fmt(sum(A,a=>a.ft))}</b><span>Feet climbed</span></div>
+<div class="tile"><b>${D.races.length}</b><span>Races logged</span></div>
+</div>
+<div class="grid g3">
+<div class="card"><h3>Top sports</h3><p class="note">By hours moving</p>${list(groups,{val:x=>fmt(x.v)+' h',sub:x=>fmt(x.n)+' activities',max:groups[0].v})}</div>
+<div class="card"><h3>Top places</h3><p class="note">Where activities started</p>${list(places,{val:x=>fmt(x.v),max:places[0].v})}</div>
+<div class="card"><h3>Longest runs</h3><p class="note">Click to open on Strava</p>${list(longest,{val:x=>fmt(x.mi,1)+' mi',sub:x=>ymd(x.start)+' · '+pace(x.sec,x.mi),href:link})}</div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Miles by month</h3><p class="note">Years alternate shades · line is the 3-month average</p>
+<div class="chips" id="momChips">${['Run','Ride','Swim','Walk'].map((s,i)=>`<button class="chip${i?'':' on'}" data-s="${s}">${s}</button>`).join('')}</div><div id="momChart"></div></div>
+</section>`;
+
+/* ---------- YEARS ---------- */
+html+=`<section id="years"><h2>Years</h2><p class="sub">How each year stacked up.</p>
+<div class="card"><h3>Longest run each month</h3><div class="ctl">Year <select id="ySel">${years.map(y=>`<option${y===2025?' selected':''}>${y}</option>`).join('')}</select></div><div class="months" id="yMonths"></div></div>
+<div class="card scroll" style="margin-top:16px"><h3>Every year</h3><table><thead><tr><th>Year</th><th>Activities</th><th>Hours</th><th>Run mi</th><th>Ride mi</th><th>Swim mi</th><th>Feet climbed</th><th>Avg run pace</th><th>Longest run</th><th>Races</th></tr></thead><tbody>
+${years.map(y=>{const a=A.filter(x=>x.start.getFullYear()===y),r=a.filter(x=>x.group==='Run');const part=(y===first.getFullYear()||y===last.getFullYear())?' *':'';return `<tr><td><b>${y}</b>${part}</td><td>${fmt(a.length)}</td><td>${fmt(hrs(sum(a,x=>x.sec)))}</td><td>${fmt(sum(r,x=>x.mi))}</td><td>${fmt(sum(a.filter(x=>x.group==='Ride'),x=>x.mi))}</td><td>${fmt(sum(a.filter(x=>x.group==='Swim'),x=>x.mi),1)}</td><td>${fmt(sum(a,x=>x.ft))}</td><td>${pace(sum(r,x=>x.sec),sum(r,x=>x.mi))}</td><td>${fmt(Math.max(0,...r.map(x=>x.mi)),1)} mi</td><td>${D.races.filter(x=>x.date.startsWith(y)).length}</td></tr>`}).join('')}
+</tbody></table><p class="note" style="margin-top:8px">* Partial year</p></div></section>`;
+
+/* ---------- TRENDING ---------- */
+const cut=new Date(last);cut.setFullYear(cut.getFullYear()-1);const cut2=new Date(cut);cut2.setFullYear(cut2.getFullYear()-1);
+const recent=A.filter(a=>a.start>cut),prior=A.filter(a=>a.start>cut2&&a.start<=cut);
+const delta=(keyf,valf,set)=>{const r=by(recent.filter(set),keyf),p=by(prior.filter(set),keyf);return [...new Set([...Object.keys(r),...Object.keys(p)])].filter(k=>k).map(k=>{const a=valf(r[k]||[]),b=valf(p[k]||[]);return {name:k,a,b,d:a-b}})};
+const sportD=delta(a=>a.group,v=>hrs(sum(v,x=>x.sec)),()=>true).filter(x=>Math.round(x.a)||Math.round(x.b)).sort((a,b)=>b.d-a.d);
+const typeD=delta(a=>a.type,v=>v.length,a=>a.group==='Run').sort((a,b)=>b.d-a.d);
+const trow=(x,u,dg)=>`<div class="row"><div class="rname">${esc(x.name)}<small>${fmt(x.b,dg)} → ${fmt(x.a,dg)} ${u}</small></div><div class="rval ${x.d>=0?'up':'down'}">${x.d>=0?'▲':'▼'} ${fmt(Math.abs(x.d),dg)}</div></div>`;
+html+=`<section id="trending"><h2>Trending</h2><p class="sub">What changed: the last 12 months (${MON[cut.getMonth()]} ${cut.getFullYear()} – ${MON[last.getMonth()]} ${last.getFullYear()}) against the 12 months before.</p>
+<div class="grid g2">
+<div class="card"><h3>Sports</h3><p class="note">Hours moving</p><b class="up" style="font-size:12px">RISING</b>${sportD.filter(x=>x.d>0).map(x=>trow(x,'h',0)).join('')||'<p class="note">Nothing rose.</p>'}<b class="down" style="font-size:12px;display:block;margin-top:10px">FALLING</b>${sportD.filter(x=>x.d<=0).reverse().map(x=>trow(x,'h',0)).join('')}</div>
+<div class="card"><h3>Workout types</h3><p class="note">Number of runs</p><b class="up" style="font-size:12px">RISING</b>${typeD.filter(x=>x.d>0).map(x=>trow(x,'runs',0)).join('')||'<p class="note">Nothing rose.</p>'}<b class="down" style="font-size:12px;display:block;margin-top:10px">FALLING</b>${typeD.filter(x=>x.d<=0).reverse().map(x=>trow(x,'runs',0)).join('')}</div>
+</div></section>`;
+
+/* ---------- WORKOUT TYPES ---------- */
+const typed=runs.filter(r=>r.type);
+const qs=Object.entries(by(typed,r=>r.start.getFullYear()+' Q'+(Math.floor(r.start.getMonth()/3)+1))).filter(([k,v])=>v.length>=10).map(([k,v])=>({label:k,tick:k.endsWith('Q1')?k.slice(0,4):'',v:Object.fromEntries(TYPES.map(t=>[t,v.filter(x=>x.type===t).length]))}));
+const ys=years.map(y=>({label:String(y),tick:String(y),v:Object.fromEntries(TYPES.map(t=>[t,typed.filter(x=>x.type===t&&x.start.getFullYear()===y).length]))}));
+html+=`<section id="types"><h2>Workout types</h2><p class="sub">Strava doesn't record what kind of run each one was, so a clustering model sorts every run into one of five types using distance, pace and effort compared with my recent normal, and how much the pace surged. <a href="https://github.com/caratliff/ml-run-workout-classification">How the model works</a>.</p>
+<div class="card"><h3>Mix over time</h3><p class="note">Share of runs each quarter (quarters with fewer than 10 runs left out)</p>${stack(qs,TYPES,TCOL)}${legend(TYPES,TCOL)}</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>Types by year</h3><p class="note">Number of runs</p>${stack(ys,TYPES,TCOL,{pct:false,h:220,w:600})}${legend(TYPES,TCOL)}</div>
+<div class="card"><h3>Inside a type</h3><div class="chips" id="tChips">${TYPES.map((t,i)=>`<button class="chip${i?'':' on'}" data-t="${t}">${t}</button>`).join('')}</div><div id="tBody"></div></div>
+</div></section>`;
+
+/* ---------- SPORT SPOTLIGHT ---------- */
+const SP=['Run','Ride','Swim','Walk','Strength'];
+html+=`<section id="spotlight"><h2>Sport spotlight</h2><p class="sub">One sport in depth, with an optional comparison.</p>
+<div class="card"><div class="ctl">Sport <select id="spSel">${SP.map(s=>`<option>${s}</option>`).join('')}</select> Compare with <select id="spCmp"><option value="">None</option>${SP.map(s=>`<option>${s}</option>`).join('')}</select></div>
+<h3>Hours by month</h3><div id="spChart"></div><div id="spLegend"></div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card scroll"><h3>Year by year</h3><div id="spYears"></div></div><div class="card"><h3>Biggest sessions</h3><p class="note">Longest by time · click to open on Strava</p><div id="spTop"></div></div></div>
+</section>`;
+
+/* ---------- RACES ---------- */
+const BE=['Mile','5K','10K','Half','Marathon'],beY=[...new Set(D.best_efforts.map(b=>b.y))].sort();
+html+=`<section id="races"><h2>Races</h2><p class="sub">Every running race on my <a href="/race-calendar/">race calendar</a> that has a Strava run, plus fastest efforts each year.</p>
+<div class="grid g2">
+<div class="card scroll"><h3>Fastest efforts by year</h3><p class="note">Strava best efforts, from any run · ★ = all-time best</p><table><thead><tr><th>Distance</th>${beY.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${BE.map(t=>{const xs=D.best_efforts.filter(b=>b.t===t),best=Math.min(...xs.map(b=>b.s));return `<tr><td><b>${t}</b></td>${beY.map(y=>{const b=xs.find(x=>x.y===y);return `<td>${b?hms(b.s)+(b.s===best?' ★':''):'–'}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>
+<div class="card"><h3>Race distances</h3><p class="note">Races by distance</p>${(()=>{const c={'Mile':0,'5K':0,'8K – 10K':0,'Half':0,'Marathon':0,'Ultra':0,'Other':0};D.races.forEach(r=>{const m=r.mi;c[m<1.5?'Mile':m<4?'5K':m<7?'8K – 10K':m<14?'Half':m>=30?'Ultra':m>=26?'Marathon':'Other']++});const xs=Object.entries(c).filter(x=>x[1]).map(([k,v])=>({name:k,v}));return list(xs,{val:x=>x.v,max:Math.max(...xs.map(x=>x.v))})})()}</div>
+</div>
+<div class="card scroll" style="margin-top:16px"><h3>Race log</h3><p class="note">Newest first · Strava moving time, which can differ from the official chip time · races without a Strava run near the race distance are left out</p><table><thead><tr><th>Race</th><th>Date</th><th>Miles</th><th>Time</th><th>Pace</th></tr></thead><tbody>${[...D.races].reverse().map(r=>`<tr><td><a href="https://www.strava.com/activities/${r.id}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td>${ymd(new Date(r.date+'T12:00'))}</td><td>${fmt(r.mi,1)}</td><td>${hms(r.moving)}</td><td>${pace(r.moving,r.mi)}</td></tr>`).join('')}</tbody></table></div>
+</section>`;
+
+/* ---------- REDISCOVER ---------- */
+const ago=new Date(last);ago.setMonth(ago.getMonth()-18);
+const lost=Object.entries(by(A.filter(a=>a.place),a=>a.place)).map(([k,v])=>({name:place(k),n:v.length,last:v[v.length-1].start,mi:sum(v,x=>x.mi),top:Object.entries(by(v,x=>x.group)).sort((a,b)=>b[1].length-a[1].length)[0][0]})).filter(x=>x.n>=5&&x.last<ago).sort((a,b)=>b.n-a.n).slice(0,10);
+html+=`<section id="rediscover"><h2>Rediscover</h2><p class="sub">Lost favorites: places with at least 5 activities and none in the last 18 months.</p>
+<div class="card">${lost.length?list(lost,{val:x=>fmt(x.n)+' activities',sub:x=>'Mostly '+x.top+' · last there '+ymd(x.last)}):'<p class="note">No lost favorites yet.</p>'}</div></section>`;
+
+/* ---------- METHOD ---------- */
+html+=`<section id="method"><h2>How this is counted</h2><div class="card method">
+<h3>Data</h3><p>${fmt(A.length)} activities from the Strava API, ${ymd(first)} to ${ymd(last)}. Distances are in miles and elevation in feet. Hours are moving time, so stops don't count. Runs include trail and treadmill runs; rides include indoor and e-bike rides; Strength includes weight training and other workouts.</p>
+<h3>Workout types</h3><p>Runs of at least 1 mile are clustered with k-means (k = 5) on four features: log distance, pace relative to my trailing 90-day median, Strava Relative Effort per minute relative to my trailing 180-day median, and the ratio of peak to average speed. Clusters are named by their profiles. Full code, notebooks and validation are in <a href="https://github.com/caratliff/ml-run-workout-classification">the GitHub repo</a>.</p>
+<h3>Races and places</h3><p>Races come from my race calendar; each one is matched to the run that day closest to the race distance, which skips warm-ups and cool-downs. Places are Strava's location label for where an activity started. Trending compares the 12 months before the latest activity with the 12 months before that.</p>
+</div></section>`;
+
+document.getElementById('app').innerHTML=html;
+
+/* ---------- interactive parts ---------- */
+function mom(s){const g=A.filter(a=>a.group===s),bm=by(g,a=>ym(a.start));
+  document.getElementById('momChart').innerHTML=bars(months.map(m=>({v:sum(bm[m]||[],x=>x.mi),label:mLabel(m),tick:mTick(m),alt:Math.floor(m/12)%2===1,c:COL[s]})),{fmtY:v=>fmt(v),tipf:x=>`${x.label}: ${fmt(x.v,1)} mi`})}
+document.getElementById('momChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));mom(b.dataset.s)};mom('Run');
+
+function yr(y){const r=runs.filter(a=>a.start.getFullYear()==y),bm=by(r,a=>a.start.getMonth());
+  document.getElementById('yMonths').innerHTML=MON.map((m,i)=>{const xs=bm[i]||[];if(!xs.length)return `<div class="month"><b>${m}</b><div style="color:var(--faint)">–</div><small>No runs</small></div>`;const t=xs.reduce((a,b)=>b.mi>a.mi?b:a);return `<a class="month" href="${link(t)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>${m}</b><div>${fmt(t.mi,1)} mi</div><small>${t.start.getDate()} ${m} · ${pace(t.sec,t.mi)}</small><small>${xs.length} runs · ${fmt(sum(xs,x=>x.mi))} mi total</small></a>`}).join('')}
+document.getElementById('ySel').onchange=e=>yr(+e.target.value);yr(2025);
+
+function typ(t){const r=typed.filter(x=>x.type===t),top=[...r].sort((a,b)=>b.mi-a.mi).slice(0,5);const med=xs=>{const s=[...xs].sort((a,b)=>a-b);return s[Math.floor(s.length/2)]};
+  document.getElementById('tBody').innerHTML=`<p class="note">${TDESC[t]}</p><div class="tiles" style="grid-template-columns:repeat(3,1fr)"><div class="tile"><b>${fmt(r.length)}</b><span>Runs (${Math.round(100*r.length/typed.length)}%)</span></div><div class="tile"><b>${fmt(med(r.map(x=>x.mi)),1)}</b><span>Median miles</span></div><div class="tile"><b>${pace(sum(r,x=>x.sec),sum(r,x=>x.mi)).replace('/mi','')}</b><span>Avg pace /mi</span></div></div><h3 style="font-size:13px;margin-top:4px">Longest of this type</h3>${list(top.map(x=>({...x,name:fmt(x.mi,1)+' mi'})),{val:x=>pace(x.sec,x.mi),sub:x=>ymd(x.start)+(x.place?' · '+place(x.place):''),href:link})}`}
+document.getElementById('tChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));typ(b.dataset.t)};typ(TYPES[0]);
+
+function spot(){const s=document.getElementById('spSel').value,c=document.getElementById('spCmp').value;const pick=k=>{const bm=by(A.filter(a=>a.group===k),a=>ym(a.start));return months.map(m=>{const v=hrs(sum(bm[m]||[],x=>x.sec));return v||0})};
+  const ser=[{name:s,c:COL[s],v:pick(s),r:2.5}];if(c&&c!==s)ser.push({name:c,c:COL[c],v:pick(c),r:2.5});
+  document.getElementById('spChart').innerHTML=lines(months.map(m=>({label:mLabel(m),tick:mTick(m)})),ser,{fmtY:v=>fmt(v,v<10?1:0)+'h'});
+  document.getElementById('spLegend').innerHTML=legend(ser.map(x=>x.name),Object.fromEntries(ser.map(x=>[x.name,x.c])));
+  const g=A.filter(a=>a.group===s),dist=s!=='Strength';
+  document.getElementById('spYears').innerHTML=`<table><thead><tr><th>Year</th><th>Sessions</th><th>Hours</th>${dist?'<th>Miles</th><th>Longest</th>':''}</tr></thead><tbody>${years.map(y=>{const x=g.filter(a=>a.start.getFullYear()===y);return `<tr><td>${y}</td><td>${x.length}</td><td>${fmt(hrs(sum(x,a=>a.sec)),1)}</td>${dist?`<td>${fmt(sum(x,a=>a.mi),s==='Swim'?1:0)}</td><td>${x.length?fmt(Math.max(...x.map(a=>a.mi)),1)+' mi':'–'}</td>`:''}</tr>`}).join('')}</tbody></table>`;
+  document.getElementById('spTop').innerHTML=list([...g].sort((a,b)=>b.sec-a.sec).slice(0,6).map(x=>({...x,name:hms(x.sec)})),{val:x=>dist&&x.mi?fmt(x.mi,1)+' mi':'',sub:x=>ymd(x.start)+(x.place?' · '+place(x.place):''),href:link})}
+document.getElementById('spSel').onchange=spot;document.getElementById('spCmp').onchange=spot;spot();
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav a')];const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+})().catch(e=>{document.getElementById('app').innerHTML='<div class="loading">Could not load the training history.</div>';console.error(e)});
+</script>
+</body>
+</html>

@@ -40,6 +40,11 @@ author_profile: true
   * Investigated Taliban’s impact on female education through causal inference, revealing complex effects on school enrollment rates.  
 
 ## Machine Learning
+* Model-Based Approach to Workout Classification ([Dashboard](https://caratliff.github.io/strava/) // [Code](https://github.com/caratliff/ml-run-workout-classification))
+  * Clustered 736 Strava runs into five workout types with k-means and Gaussian mixtures, using features scaled to my own recent pace and effort.
+  * Trained a workout-type classifier (96.6% cross-validated accuracy) and a race detector (average precision 0.33, about 9x the base rate) using race-calendar labels.
+  * Published an interactive dashboard of five years of training: monthly mileage, workout mix, race log and personal bests.
+
 * Model-Based Approach to Music Genre Assignment ([Report](https://github.com/caratliff/ml-genre-assignment/blob/eab46e3da7036a43c03bd4c8f01fd372309c5079/30_docs/ML-final-report.pdf) // [Presentation](https://github.com/caratliff/ml-genre-assignment/blob/eab46e3da7036a43c03bd4c8f01fd372309c5079/30_docs/presentation.pdf))
   * Developed machine learning models for music genre classification using Spotify data, improving genre assignment accuracy.
 

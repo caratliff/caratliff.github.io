@@ -21,6 +21,9 @@ main:
   - title: "Race Calendar"
     url: /race-calendar/
 
+  - title: "Strava"
+    url: /strava/
+
     
   #- title: "Guide"
     #url: /markdown/

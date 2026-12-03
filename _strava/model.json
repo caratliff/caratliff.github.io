@@ -1,0 +1,53 @@
+{
+  "source": "k-means (k=5) from github.com/caratliff/ml-run-workout-classification; a run gets the label of its nearest center in standardized feature space",
+  "features": [
+    "log_dist_km",
+    "rel_pace",
+    "rel_effort",
+    "speed_ratio"
+  ],
+  "mean": [
+    2.109261,
+    1.012142,
+    -0.03361,
+    1.743853
+  ],
+  "std": [
+    0.64702,
+    0.102677,
+    0.550754,
+    0.487833
+  ],
+  "centers": {
+    "Easy Aerobic": [
+      0.301787,
+      -0.015859,
+      -0.267346,
+      -0.423988
+    ],
+    "Long & Hard": [
+      0.514682,
+      -0.340649,
+      1.022721,
+      -0.07646
+    ],
+    "Recovery": [
+      -0.828364,
+      1.481299,
+      -1.469817,
+      -0.280325
+    ],
+    "Short & Sharp": [
+      -1.460373,
+      -0.777193,
+      0.384848,
+      -0.455526
+    ],
+    "Surges": [
+      0.409315,
+      0.335477,
+      -0.165588,
+      1.718959
+    ]
+  }
+}

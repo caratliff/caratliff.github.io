@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 <div class="hero">
-  <p class="hero__eyebrow">Data scientist · Raleigh, NC</p>
+  <p class="hero__eyebrow">Data Scientist and Athlete</p>
   <h1>Hi, I'm Cameron.</h1>
   <p class="hero__lead">I build machine-learning systems that make it into production: propensity models, forecasting, and experiments that decide where money goes. I studied Interdisciplinary Data Science at Duke, and when I'm not working with data I'm usually out running.</p>
   <div class="cta-row">

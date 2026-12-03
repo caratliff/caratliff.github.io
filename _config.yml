@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Cameron Ratliff"
 title_separator          : "-"
 name                     : &name "Cameron Ratliff"
-description              : &description "Cameron Ratliff: data scientist and marathoner in Raleigh, NC. Projects in machine learning, causal inference and data engineering."
+description              : &description "Cameron Ratliff: data scientist and athlete in Raleigh, NC. Projects in machine learning, causal inference and data engineering."
 url                      : https://caratliff.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "caratliff/caratliff.github.io"
@@ -82,7 +82,7 @@ analytics:
 author:
   name             : "Cameron Ratliff"
   avatar           : "profile.png"
-  bio              : "Data scientist and marathoner. Duke MIDS."
+  bio              : "Data Scientist and Athlete"
   location         : "Raleigh, NC"
   employer         :
   pubmed           : 

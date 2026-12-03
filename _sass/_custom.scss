@@ -312,7 +312,8 @@ body {
     color: $ink;
   }
 
-  > ul > li {
+  /* Project names (list items with sub-bullets) in bold */
+  > ul > li:has(> ul) {
     margin-bottom: 0.9em;
     color: $ink;
     font-weight: 600;

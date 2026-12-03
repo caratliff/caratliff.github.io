@@ -1,7 +1,7 @@
 # Strava dashboard pipeline
 
-**Refresh (daily).** A scheduled Claude task pulls new activities and this year's best
-efforts through the Strava connector, saves them as JSON, and runs:
+**Refresh (manual).** Pull new activities and this year's best efforts through the Strava
+connector, save them as JSON, and run:
 
 ```
 python _strava/update.py --activities new.json --best-efforts best.json
@@ -9,8 +9,7 @@ python _strava/update.py --activities new.json --best-efforts best.json
 
 `update.py` labels new runs with the workout-type model in `model.json`, updates yearly
 best efforts, matches new races from the race calendar page, validates the result, and
-writes `strava/data.json` only if something changed. The task then commits and pushes,
-which republishes the site on GitHub Pages.
+writes `strava/data.json` only if something changed. Commit and push; that republishes the site on GitHub Pages.
 
 **CI.** `.github/workflows/strava.yml` runs on every push that touches the dashboard: it
 validates `data.json` (unique ids, ordering, row shape, sane values) and checks that the

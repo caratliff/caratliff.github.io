@@ -1,7 +1,7 @@
 name: Validate Strava dashboard data
 
-# The data is refreshed daily by a scheduled Claude task that pulls new
-# activities through the Strava connector and runs _strava/update.py.
+# The data is refreshed by running _strava/update.py with activities pulled
+# through the Strava connector.
 # This workflow checks every change to the dashboard data before it ships.
 on:
   push:

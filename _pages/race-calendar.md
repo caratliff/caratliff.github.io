@@ -4,6 +4,8 @@ title: "Race Calendar"
 permalink: /race-calendar/
 ---
 
+See the training behind these races on my **[Strava dashboard](/strava/)**.
+
 
 ## 2021 
 - August 14: Bull Moon 5K 🏃

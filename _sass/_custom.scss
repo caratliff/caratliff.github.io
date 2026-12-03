@@ -291,3 +291,45 @@ body {
 .page__inner-wrap:has(.hero) .page__title {
   display: none;
 }
+
+/* Archive-layout pages (Portfolio, Race Calendar) get the same type treatment */
+.archive {
+  color: $ink;
+  line-height: 1.65;
+
+  p,
+  li {
+    color: $ink-soft;
+  }
+
+  h2 {
+    margin-top: 2em;
+    padding-bottom: 0;
+    border-bottom: 0;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: $ink;
+  }
+
+  > ul > li {
+    margin-bottom: 0.9em;
+    color: $ink;
+    font-weight: 600;
+
+    > ul {
+      font-weight: 400;
+    }
+  }
+
+  a {
+    color: $link;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: $accent-dark;
+      text-decoration: underline;
+    }
+  }
+}

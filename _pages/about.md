@@ -56,7 +56,7 @@ redirect_from:
 
 ## Off the clock
 
-I'm a competitive distance runner. I've run the Chicago, Berlin and New York City marathons and a 50-mile ultra. All of it is on my **[Strava dashboard](/strava/)**.
+I'm a competitive distance runner and triathlete. I've run the Chicago, Berlin and New York City marathons and a 50-mile ultra, and finished both a half Ironman (70.3) and a full Ironman (140.6). All of it is on my **[Strava dashboard](/strava/)**.
 
 <div class="stats">
   <div><b>5:29</b><span>Mile PR</span></div>

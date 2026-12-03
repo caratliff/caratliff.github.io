@@ -1,47 +1,38 @@
-name: Refresh Strava dashboard
+name: Validate Strava dashboard data
 
+# The data is refreshed daily by a scheduled Claude task that pulls new
+# activities through the Strava connector and runs _strava/update.py.
+# This workflow checks every change to the dashboard data before it ships.
 on:
-  schedule:
-    - cron: "17 10 * * *"   # daily, ~5:17am Eastern
-  workflow_dispatch:         # "Run workflow" button in the Actions tab
-  repository_dispatch:       # for a future Strava webhook relay
-    types: [strava-activity]
-
-permissions:
-  contents: write
-
-concurrency:
-  group: strava-refresh
-  cancel-in-progress: false
+  push:
+    paths: ["strava/**", "_strava/**", ".github/workflows/strava.yml"]
+  pull_request:
+    paths: ["strava/**", "_strava/**"]
+  workflow_dispatch:
 
 jobs:
-  refresh:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install dependencies
-        run: pip install pandas==2.2.3 numpy==2.1.3
-
-      - name: Pull new activities and rebuild dashboard data
-        env:
-          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
-          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
-          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
-        run: python _strava/update.py
-
-      - name: Commit and publish if anything changed
+      - run: pip install pandas==2.2.3 numpy==2.1.3
+      - name: Validate data.json
+        run: python _strava/update.py --validate-only
+      - name: Check the workout-type model reproduces existing labels
         run: |
-          if git diff --quiet -- strava/data.json _strava/runs_history.csv; then
-            echo "Dashboard already up to date."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add strava/data.json _strava/runs_history.csv
-          git commit -m "Refresh Strava dashboard data"
-          git push
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "_strava")
+          import pandas as pd, update as u
+          d = json.load(open("strava/data.json"))
+          h = pd.read_csv("_strava/runs_history.csv")
+          pred = u.label(u.run_features(h), json.load(open("_strava/model.json")))
+          have = {a[-1]: a[7] for a in d["activities"] if a[7]}
+          both = [i for i in have if i in pred.index]
+          agree = sum(pred[i] == have[i] for i in both) / len(both)
+          print(f"labels reproduced: {agree:.1%} of {len(both)} runs")
+          assert agree > 0.95
+          PY

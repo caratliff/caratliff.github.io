@@ -172,40 +172,78 @@ def validate(d: dict, before: dict) -> None:
         assert b["s"] > 0 and b["t"] in BEST.values()
 
 
+def from_mcp(a: dict) -> dict:
+    """Normalize an activity from the Strava connector's list_activities output."""
+    s = a.get("summary", {})
+    return {"id": int(a["id"]), "sport_type": a["sport_type"], "start_date_local": a["start_local"],
+            "distance": s.get("distance", 0), "moving_time": s.get("moving_time", 0),
+            "total_elevation_gain": s.get("elevation_gain", 0), "average_speed": s.get("avg_speed"),
+            "max_speed": s.get("max_speed"), "pr_count": s.get("pr_count", 0), "kudos_count": s.get("kudos_count", 0),
+            "place": a.get("location_summary") or "", "effort": s.get("relative_effort")}
+
+
+MCP_BEST = {"FastestMile": "Mile", "Fastest5k": "5K", "Fastest10k": "10K",
+            "FastestHalfMarathon": "Half", "FastestMarathon": "Marathon"}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--validate-only", action="store_true", help="check data.json and exit (CI)")
+    ap.add_argument("--activities", type=Path, help="JSON saved from the Strava connector's list_activities")
+    ap.add_argument("--best-efforts", type=Path, help="JSON saved from get_athlete_best_efforts (by year)")
     args = ap.parse_args()
 
     before = json.loads(DATA.read_text())
+    if args.validate_only:
+        validate(before, before)
+        print(f"data.json valid: {len(before['activities'])} activities, {len(before['races'])} races")
+        return 0
     d = json.loads(json.dumps(before))
     model = json.loads(MODEL.read_text())
     hist = pd.read_csv(HISTORY)
     known = {a[-1] for a in d["activities"]}
-
     last = max(a[0] for a in d["activities"])
-    after = int(dt.datetime.fromisoformat(last).timestamp()) - 2 * 86400  # overlap; dupes skipped below
-    tok = token()
-    new = [a for a in fetch_new(tok, after) if a["id"] not in known]
+    best = {(b["t"], b["y"]): b for b in d["best_efforts"]}
+
+    if args.activities:  # connector mode: no API keys needed
+        raw = json.loads(args.activities.read_text())
+        raw = raw.get("activities", raw) if isinstance(raw, dict) else raw
+        new = [from_mcp(a) for a in raw]
+        tok = None
+    else:  # API mode
+        after = int(dt.datetime.fromisoformat(last).timestamp()) - 2 * 86400
+        tok = token()
+        new = fetch_new(tok, after)
+    new = sorted([a for a in new if int(a["id"]) not in known], key=lambda a: a["start_date_local"])
     print(f"{len(new)} new activities since {last}")
 
-    rows, best = [], {(b["t"], b["y"]): b for b in d["best_efforts"]}
+    rows = []
     for a in new:
         sport = a.get("sport_type") or a["type"]
-        place = ", ".join(x for x in [a.get("location_city"), a.get("location_state")] if x)
-        rows.append([a["start_date_local"][:16], GROUPS.get(sport, "Other"), sport,
-                     round(a["distance"] / M_PER_MI, 2), a["moving_time"],
-                     round(a["total_elevation_gain"] * FT_PER_M), place, "",
-                     a.get("pr_count", 0), a.get("kudos_count", 0), a["id"]])
-        if sport in RUN_SPORTS:
+        if tok and sport in RUN_SPORTS:
             detail = get(f"/activities/{a['id']}", tok)
-            hist.loc[len(hist)] = [a["id"], a["start_date_local"][:19], sport, a["distance"], a["moving_time"],
-                                   a.get("average_speed"), a.get("max_speed"), detail.get("suffer_score")]
+            a["effort"] = detail.get("suffer_score")
             year = int(a["start_date_local"][:4])
             for e in detail.get("best_efforts") or []:
                 t = BEST.get(e["name"])
                 if t and ((t, year) not in best or e["elapsed_time"] < best[(t, year)]["s"]):
                     best[(t, year)] = {"t": t, "y": year, "s": e["elapsed_time"]}
+        place = a.get("place") or ", ".join(x for x in [a.get("location_city"), a.get("location_state")] if x)
+        rows.append([a["start_date_local"][:16], GROUPS.get(sport, "Other"), sport,
+                     round(a["distance"] / M_PER_MI, 2), a["moving_time"],
+                     round(a["total_elevation_gain"] * FT_PER_M), place, "",
+                     a.get("pr_count", 0), a.get("kudos_count", 0), int(a["id"])])
+        if sport in RUN_SPORTS:
+            hist.loc[len(hist)] = [int(a["id"]), a["start_date_local"][:19], sport, a["distance"], a["moving_time"],
+                                   a.get("average_speed"), a.get("max_speed"), a.get("effort")]
+
+    if args.best_efforts:  # connector mode: Strava's own yearly bests are authoritative
+        raw = json.loads(args.best_efforts.read_text())
+        for e in raw.get("efforts", raw) if isinstance(raw, dict) else raw:
+            t = MCP_BEST.get(e.get("best_effort_type"))
+            if t and e.get("year") and e.get("value"):
+                best[(t, int(e["year"]))] = {"t": t, "y": int(e["year"]), "s": int(e["value"])}
 
     # Label new runs (features need the full history for the rolling baselines).
     if rows:

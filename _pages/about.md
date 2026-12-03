@@ -59,6 +59,7 @@ redirect_from:
 I'm a competitive distance runner. I've run the Chicago, Berlin and New York City marathons and a 50-mile ultra. All of it is on my **[Strava dashboard](/strava/)**.
 
 <div class="stats">
+  <div><b>5:29</b><span>Mile PR</span></div>
   <div><b>3:27</b><span>Marathon PR</span></div>
   <div><b>1:31</b><span>Half PR</span></div>
   <div><b>19:24</b><span>5K PR</span></div>
